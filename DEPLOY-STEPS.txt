@@ -1,0 +1,25 @@
+AI TEAM SaaS — LIVE KARNE KE STEPS (phone se)
+
+GitHub repo Muse se create nahi ho paya (GitHub App permission 403). Sirf ye 2 step tumhe karne hain:
+
+STEP 1 — GitHub par repo banao (1 minute)
+1. Phone browser mein github.com kholo, mohiteaniket500-dot account se login karo.
+2. Upar + dabao → "New repository".
+3. Repository name: ai-team-saas
+4. Public rakho, "Add a README" tick MAT karo (bilkul khaali repo).
+5. "Create repository" dabao.
+6. Phir Muse ko bolo "repo ban gaya" — main code push kar dungi.
+   (Agar Muse ko repo na dikhe, GitHub Settings → Applications → Muse → ai-team-saas select karna padega.)
+
+STEP 2 — Vercel par live karo (code push ke baad, 2 minute)
+1. vercel.com kholo, GitHub se login karo.
+2. "Add New" → "Project".
+3. ai-team-saas repo ke saamne "Import" dabao.
+4. Framework Next.js auto aayega. Koi setting/env change nahi karna.
+5. "Deploy" dabao. Live link milega jaise ai-team-saas.vercel.app
+
+App mein kya hai:
+- 5 AI employees: Arjun (Sales), Kabir (Video), Meera (Design), Isha (Content), Rohan (Social)
+- Kaam assign karo, status badlo (Pending/Working/Blocked/Done), filter karo
+- Plans: Starter ₹999, Growth ₹2,999, Agency ₹7,999 /month
+- Tasks abhi browser mein save hote hain. Real SaaS ke liye next: login + database + Cashfree payment.

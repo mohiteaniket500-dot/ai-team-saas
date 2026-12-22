@@ -1,0 +1,15 @@
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f0f7f4;color:#0f2a3d}
+main{max-width:1100px;margin:0 auto;padding:20px}
+header{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center;background:linear-gradient(135deg,#0b2a4a,#0e7c86);color:#fff;border-radius:20px;padding:26px}
+.brand{margin:0;font-weight:800;letter-spacing:2px;color:#7ef0c1}h1{margin:6px 0;font-size:38px}.sub{opacity:.9;max-width:520px}
+.stats{display:grid;grid-template-columns:repeat(2,110px);gap:10px}.stats div{background:rgba(255,255,255,.14);border-radius:14px;padding:14px;text-align:center}.stats b{display:block;font-size:28px}.stats span{font-size:12px;opacity:.9}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:18px 0}
+.card{background:#fff;border-radius:16px;padding:18px;box-shadow:0 4px 18px rgba(0,0,0,.06)}.icon{font-size:34px}.card h2{margin:8px 0 2px}.role{color:#0e7c86;font-weight:700;margin:0}.status{background:#eef7f2;border-radius:10px;padding:10px;font-size:14px;min-height:58px}
+button{border:1px solid #0e7c86;background:#fff;color:#0e7c86;border-radius:999px;padding:9px 14px;font-weight:700;cursor:pointer}button:hover{background:#e6f5f3}.primary{background:#0e7c86;color:#fff}
+.panel{background:#fff;border-radius:16px;padding:20px;margin:16px 0;box-shadow:0 4px 18px rgba(0,0,0,.06)}
+form{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:10px}input,select{padding:12px;border:1px solid #cbd5e1;border-radius:10px;font-size:15px;width:100%}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.filters .on{background:#0b2a4a;color:#fff;border-color:#0b2a4a}
+.task{display:flex;justify-content:space-between;gap:14px;align-items:center;border:1px solid #e2e8f0;border-radius:12px;padding:14px;margin:10px 0}.task p{margin:4px 0;color:#475569}.task select{width:auto}.note{font-size:13px;color:#64748b}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.plans div{border:1px solid #e2e8f0;border-radius:14px;padding:16px}.plans .hot{border:2px solid #0e7c86;background:#eefaf6}.plans b{font-size:22px}
+footer{text-align:center;color:#64748b;padding:18px}
+@media(max-width:760px){form{grid-template-columns:1fr}.task{flex-direction:column;align-items:stretch}h1{font-size:30px}}
