@@ -1,25 +1,29 @@
-AI TEAM SaaS — LIVE KARNE KE STEPS (phone se)
+AI TEAM SaaS — WORKING KARNE KE STEPS (phone se)
 
-GitHub repo Muse se create nahi ho paya (GitHub App permission 403). Sirf ye 2 step tumhe karne hain:
+Code GitHub par hai: mohiteaniket500-dot/ai-team-saas
+Team ab asal mein kaam karti hai (Gemini AI se). Sirf ek env step baaki hai:
 
-STEP 1 — GitHub par repo banao (1 minute)
-1. Phone browser mein github.com kholo, mohiteaniket500-dot account se login karo.
-2. Upar + dabao → "New repository".
-3. Repository name: ai-team-saas
-4. Public rakho, "Add a README" tick MAT karo (bilkul khaali repo).
-5. "Create repository" dabao.
-6. Phir Muse ko bolo "repo ban gaya" — main code push kar dungi.
-   (Agar Muse ko repo na dikhe, GitHub Settings → Applications → Muse → ai-team-saas select karna padega.)
-
-STEP 2 — Vercel par live karo (code push ke baad, 2 minute)
+STEP 1 — Vercel par live karo (agar abhi nahi kiya)
 1. vercel.com kholo, GitHub se login karo.
 2. "Add New" → "Project".
 3. ai-team-saas repo ke saamne "Import" dabao.
-4. Framework Next.js auto aayega. Koi setting/env change nahi karna.
-5. "Deploy" dabao. Live link milega jaise ai-team-saas.vercel.app
+4. Framework Next.js auto aayega. "Deploy" dabao.
+
+STEP 2 — GEMINI_API_KEY add karo (ye sabse important hai)
+1. Vercel mein apna ai-team-saas project kholo.
+2. Settings → Environment Variables dabao.
+3. Name mein likho: GEMINI_API_KEY
+4. Value mein apni Gemini API key paste karo (Google AI Studio se milti hai).
+5. Save dabao.
+6. Deployments tab → sabse upar wale deployment ke ... menu → Redeploy dabao.
+7. Live site kholo, kisi employee ko kaam likh kar Bhejo — asal jawab aayega.
+
+Agar jawab mein "DEMO" likha aaye, matlab key abhi set nahi hui ya Redeploy nahi hua.
+Key kabhi chat/GitHub mein mat bhejo — sirf Vercel Environment Variables mein daalo.
 
 App mein kya hai:
 - 5 AI employees: Arjun (Sales), Kabir (Video), Meera (Design), Isha (Content), Rohan (Social)
-- Kaam assign karo, status badlo (Pending/Working/Blocked/Done), filter karo
-- Plans: Starter ₹999, Growth ₹2,999, Agency ₹7,999 /month
-- Tasks abhi browser mein save hote hain. Real SaaS ke liye next: login + database + Cashfree payment.
+- Har employee se chat karo, kaam karwao (Gemini jawab deta hai)
+- Task board par "AI se kaam karwao" — result task ke neeche save ho jata hai
+- Plans: Starter Rs.999, Growth Rs.2,999, Agency Rs.7,999 /month
+- Tasks browser mein save hote hain. Real SaaS ke liye next: login + database + Cashfree payment.

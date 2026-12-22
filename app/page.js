@@ -21,6 +21,11 @@ export default function Home() {
   const [tasks, setTasks] = useState(SEED);
   const [form, setForm] = useState({ title: "", member: "arjun", client: "", priority: "Medium" });
   const [filter, setFilter] = useState("All");
+  const [chatMember, setChatMember] = useState("isha");
+  const [chatInput, setChatInput] = useState("");
+  const [chatBusy, setChatBusy] = useState(false);
+  const [chats, setChats] = useState({});
+  const [runningTask, setRunningTask] = useState(null);
 
   useEffect(() => {
     try { const saved = localStorage.getItem("avrst-tasks"); if (saved) setTasks(JSON.parse(saved)); } catch {}
@@ -42,6 +47,50 @@ export default function Home() {
   };
   const setStatus = (id, status) => setTasks(tasks.map(t => t.id === id ? { ...t, status, note: status === "Done" ? "Kaam complete ho gaya" : t.note } : t));
   const memberOf = (id) => TEAM.find(m => m.id === id);
+
+  const askEmployee = async (member, message, history = []) => {
+    const res = await fetch("/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ member, message, history }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!data.reply) throw new Error(data.error || "Jawab nahi aaya");
+    return data;
+  };
+
+  const sendChat = async (e) => {
+    e.preventDefault();
+    const text = chatInput.trim();
+    if (!text || chatBusy) return;
+    const prev = chats[chatMember] || [];
+    setChats({ ...chats, [chatMember]: [...prev, { role: "user", text }] });
+    setChatInput("");
+    setChatBusy(true);
+    try {
+      const data = await askEmployee(chatMember, text, prev);
+      setChats(c => ({ ...c, [chatMember]: [...(c[chatMember] || []), { role: "model", text: data.reply, demo: data.demo }] }));
+    } catch (err) {
+      setChats(c => ({ ...c, [chatMember]: [...(c[chatMember] || []), { role: "model", text: `Error: ${err.message}` }] }));
+    } finally {
+      setChatBusy(false);
+    }
+  };
+
+  const runTask = async (task) => {
+    if (runningTask) return;
+    setRunningTask(task.id);
+    setTasks(ts => ts.map(t => t.id === task.id ? { ...t, status: "Working", note: "AI kaam kar raha hai..." } : t));
+    try {
+      const prompt = `Ye kaam karke do, ready output ke saath:\nKaam: ${task.title}\nClient: ${task.client || "AVRSTech"}\nPriority: ${task.priority}\nNote: ${task.note || "-"}`;
+      const data = await askEmployee(task.member, prompt);
+      setTasks(ts => ts.map(t => t.id === task.id ? { ...t, status: "Done", note: data.demo ? "Demo reply aaya — GEMINI_API_KEY set karo asal kaam ke liye" : "AI ne kaam karke diya, neeche result dekho", result: data.reply } : t));
+    } catch (err) {
+      setTasks(ts => ts.map(t => t.id === task.id ? { ...t, status: "Blocked", note: `Error: ${err.message}` } : t));
+    } finally {
+      setRunningTask(null);
+    }
+  };
   const shown = filter === "All" ? tasks : tasks.filter(t => t.status === filter);
 
   return (
@@ -65,10 +114,32 @@ export default function Home() {
               <div className="icon">{m.icon}</div>
               <h2>{m.name}</h2><p className="role">{m.role}</p><p>{m.skills}</p>
               <p className="status">{active ? `Abhi: ${active.title}` : "Free hai — kaam de sakte ho"}</p>
-              <button onClick={() => setForm({ ...form, member: m.id })}>{m.name.split(" ")[0]} ko kaam do</button>
+              <button onClick={() => { setForm({ ...form, member: m.id }); setChatMember(m.id); }}>{m.name.split(" ")[0]} ko kaam do</button>
             </article>
           );
         })}
+      </section>
+
+      <section className="panel">
+        <h2>AI Employee se baat karo / kaam karwao</h2>
+        <p className="note">Employee chuno, kaam likho, jawab turant milega. Agar reply mein DEMO likha aaye to Vercel mein GEMINI_API_KEY add karke Redeploy karo.</p>
+        <div className="filters">
+          {TEAM.map(m => <button key={m.id} className={chatMember === m.id ? "on" : ""} onClick={() => setChatMember(m.id)}>{m.icon} {m.name.split(" ")[0]}</button>)}
+        </div>
+        <div className="chatbox">
+          {(chats[chatMember] || []).length === 0 && <p className="note">{memberOf(chatMember)?.name} ready hai. Jaise likho: "Deshmukh Academy ke liye ek admission caption banao"</p>}
+          {(chats[chatMember] || []).map((msg, i) => (
+            <div key={i} className={msg.role === "user" ? "msg user" : "msg ai"}>
+              <b>{msg.role === "user" ? "Tum" : memberOf(chatMember)?.name}{msg.demo ? " (DEMO)" : ""}</b>
+              <pre>{msg.text}</pre>
+            </div>
+          ))}
+          {chatBusy && <p className="note">{memberOf(chatMember)?.name} kaam kar raha hai...</p>}
+        </div>
+        <form className="chatform" onSubmit={sendChat}>
+          <input placeholder={`${memberOf(chatMember)?.name} ko kaam likho...`} value={chatInput} onChange={e => setChatInput(e.target.value)} />
+          <button className="primary" type="submit" disabled={chatBusy}>{chatBusy ? "Kaam chal raha hai..." : "Bhejo"}</button>
+        </form>
       </section>
 
       <section className="panel">
@@ -92,8 +163,16 @@ export default function Home() {
         {shown.length === 0 && <p>Koi kaam nahi hai is status mein.</p>}
         {shown.map(t => (
           <div key={t.id} className="task">
-            <div><b>{t.title}</b><p>{memberOf(t.member)?.icon} {memberOf(t.member)?.name} · {t.client || "AVRSTech"} · {t.priority} priority</p><p className="note">{t.note}</p></div>
-            <select value={t.status} onChange={e => setStatus(t.id, e.target.value)}>{STATUSES.map(s => <option key={s}>{s}</option>)}</select>
+            <div>
+              <b>{t.title}</b>
+              <p>{memberOf(t.member)?.icon} {memberOf(t.member)?.name} · {t.client || "AVRSTech"} · {t.priority} priority</p>
+              <p className="note">{t.note}</p>
+              {t.result && <details><summary>AI ka result dekho</summary><pre className="result">{t.result}</pre></details>}
+            </div>
+            <div className="taskactions">
+              <button className="primary" onClick={() => runTask(t)} disabled={runningTask === t.id}>{runningTask === t.id ? "Kaam chal raha hai..." : "AI se kaam karwao"}</button>
+              <select value={t.status} onChange={e => setStatus(t.id, e.target.value)}>{STATUSES.map(s => <option key={s}>{s}</option>)}</select>
+            </div>
           </div>
         ))}
       </section>
